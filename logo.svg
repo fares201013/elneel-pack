@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80"><g transform="translate(8 8)">
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="#0b4f7c"/>
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="none" stroke="#c8955a" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M32 11 51 20.5 32 30 13 20.5Z" fill="#f1d3a2"/>
+    <path d="M13 20.5 32 30v23L13 43.5Z" fill="#c8955a"/>
+    <path d="M51 20.5 32 30v23l19-9.5Z" fill="#e0b97f"/>
+    <path d="M13 20.5 6 26l19 9.5 7-5.5Z" fill="#dcb47a"/>
+    <path d="M51 20.5 58 26l-19 9.5-7-5.5Z" fill="#f1d3a2"/>
+    <path d="M14.5 37c4 2.6 7-1.2 11 1.2s5 3 6.5 3.3c3-.4 4.5-3.8 8.5-4.2s6 1.7 10-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M14.5 43.5c4 2.6 7-1.2 11 1.2s5 3 6.5 3.3c3-.4 4.5-3.8 8.5-4.2s6 1.7 10-1" fill="none" stroke="#7cc4f0" stroke-width="2.4" stroke-linecap="round"/>
+  </g><text x="86" y="50" font-family="Cairo,Arial,sans-serif" font-size="40" font-weight="900" fill="#0a2540">ElNeel <tspan fill="#c8955a">Pack</tspan></text><text x="88" y="70" font-family="Cairo,Arial,sans-serif" font-size="13" font-weight="700" fill="#5b6b7c" letter-spacing="2">PRINTING &amp; PACKAGING</text></svg>
