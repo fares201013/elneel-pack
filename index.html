@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElNeel Pack | النيل باك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مصنع طباعة وتغليف مصري، واثق وعملي
+   IDEA: الموقع شبه علبة كرتون مفرودة (die-line) بخطوط تكسير متقطعة
+   PICTURE: علبة كرتون مرسومة SVG في الهيرو + معرض شغل حقيقي
+   COLOUR/TYPE: أزرق النيل الغامق + لون الكرتون الكرافت + أحمر حبر للتمييز / Cairo
+   LAYOUT: هيدر بلوجو وأرقام، هيرو، معرض بفلتر، فورم عميل، فوتر */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe4,#0d1a24);--card:light-dark(#fffaf2,#132634);
+--ink:light-dark(#10283a,#eef3f7);--mute:light-dark(#5b6b78,#9fb2c1);
+--nile:#0b4f7c;--deep:#0a2f4a;--kraft:#c99a5b;--red:#d8342b;--line:light-dark(#d9c6a8,#2a4254)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;border-bottom:4px dashed var(--kraft)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-size:22px;font-weight:900;letter-spacing:.5px;direction:ltr}
+.brand b span{color:var(--kraft)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(40px,6vw,90px)}
+.logo-big{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.logo-big b{font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1;direction:ltr}
+.logo-big b span{color:var(--kraft)}
+.hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.hero p{color:#c9d8e4;max-width:56ch;margin:0 0 22px}
+.contact{display:grid;gap:10px;max-width:440px}
+.contact a,.contact div{display:flex;align-items:center;gap:12px;background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:10px 14px;text-decoration:none;font-weight:700}
+.contact .num{direction:ltr;font-size:19px;white-space:nowrap}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--kraft);color:var(--deep)}
+.ic svg{width:20px;height:20px}
+.box-art{width:100%;height:auto;max-height:420px}
+@media(prefers-reduced-motion:no-preference){.flap{transform-origin:50% 100%;animation:open 3s ease-in-out infinite alternate}}
+@keyframes open{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.svc div{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:20px}
+.svc h3{margin:0 0 4px;font-size:19px}.svc p{margin:0;color:var(--mute)}
+h2{font-size:clamp(26px,3vw,36px);margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 26px}
+
+/* gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--nile);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--nile);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.item{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;padding:0;font:inherit;color:inherit;text-align:start;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;transition:transform .3s}
+.item:hover img{transform:scale(1.03)}
+.item span{display:block;padding:12px 14px;font-weight:700}
+.item small{display:block;color:var(--mute);font-weight:400}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(1100px,94vw);background:#111}
+dialog img{display:block;max-width:100%;max-height:85vh}
+dialog::backdrop{background:#000c}
+dialog button{position:absolute;top:8px;left:8px;width:44px;height:44px;border-radius:50%;border:0;font-size:22px;cursor:pointer}
+
+/* form */
+.reg{background:var(--nile);color:#fff}
+.reg .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.reg .lead{color:#d4e4ef}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 20px 50px #0004}
+.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--kraft);outline-offset:1px;border-color:transparent}
+.soc{display:flex;align-items:center;gap:8px}
+.soc i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;color:#fff;font-style:normal}
+.soc i svg{width:17px;height:17px}
+.req{color:var(--red)}
+.send{font:inherit;font-weight:800;font-size:18px;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer}
+.send:hover{filter:brightness(1.1)}
+.ok{display:none;background:#e7f6ec;color:#14532d;border-radius:12px;padding:12px 14px;font-weight:700}
+.ok.show{display:block}
+
+footer{background:var(--deep);color:#c9d8e4;border-top:4px dashed var(--kraft)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:26px}
+footer .num{direction:ltr;display:inline-block}
+
+@media(max-width:820px){.hero .wrap,.reg .wrap{grid-template-columns:1fr}.box-art{max-height:260px}}
+@media(max-width:560px){form{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="ElNeel Pack">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+      <b>ElNeel <span>Pack</span></b>
+    </a>
+    <nav>
+      <a href="#services">خدماتنا</a>
+      <a href="#work">أعمالنا</a>
+      <a href="#register">سجّل بياناتك</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+  </div>
+</header>
+
+<!-- اللوجو (بدّله بلوجو الشركة الحقيقي لما يوصلك) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M32 4 58 17v30L32 60 6 47V17Z" fill="#c99a5b"/>
+    <path d="M32 4 58 17 32 30 6 17Z" fill="#e0b97f"/>
+    <path d="M32 30v30L6 47V17Z" fill="#a97b40"/>
+    <path d="M9 40c6-4 11 4 17 0s11 4 17 0 10 3 13 1" fill="none" stroke="#0b4f7c" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M9 48c6-4 11 4 17 0s11 4 17 0" fill="none" stroke="#0b4f7c" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+</svg>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="logo-big">
+        <svg width="78" height="78" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+        <b>ElNeel <span>Pack</span></b>
+      </div>
+      <h1>مصنع النيل باك للطباعة والتغليف</h1>
+      <p>تصميم وطباعة علب الكرتون والمطبوعات لكل المنتجات: أجهزة كهربائية، أدوات منزلية، إضاءة، قطع غيار، مستحضرات وأكتر.</p>
+      <div class="contact" id="contact">
+        <a href="tel:01003353520"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></span><span class="num">0100 335 3520</span></a>
+        <a href="tel:01019665166"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></span><span class="num">0101 966 5166</span></a>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><span id="addr">العنوان: اكتب عنوان المصنع هنا</span></div>
+      </div>
+    </div>
+    <!-- علبة كرتون بتتفتح -->
+    <svg class="box-art" viewBox="0 0 400 380" role="img" aria-label="علبة كرتون">
+      <ellipse cx="200" cy="350" rx="150" ry="18" fill="#00000040"/>
+      <path d="M60 130 200 190v150L60 280Z" fill="#a97b40"/>
+      <path d="M340 130 200 190v150l140-60Z" fill="#c99a5b"/>
+      <path d="M200 190v150" stroke="#8a6230" stroke-width="2"/>
+      <g class="flap"><path d="M60 130 200 190 160 110 20 60Z" fill="#e0b97f"/></g>
+      <g class="flap"><path d="M340 130 200 190 240 110 380 60Z" fill="#d6ad70"/></g>
+      <path d="M60 130 200 70 340 130 200 190Z" fill="#5c3f1c" opacity=".55"/>
+      <path d="M240 230c20-8 38-14 70-28" stroke="#0b4f7c" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M240 260c20-8 38-14 70-28" stroke="#0b4f7c" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M90 250l80 34" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" opacity=".6"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>خدماتنا</h2>
+    <p class="lead">من التصميم لحد ما العلبة توصلك جاهزة.</p>
+    <div class="svc">
+      <div><h3>علب كرتون مطبوعة</h3><p>علب للأجهزة والمنتجات بكل المقاسات.</p></div>
+      <div><h3>تصميم الباكدج</h3><p>تصميم الواجهات والتفريغ (Die-line) جاهز للطباعة.</p></div>
+      <div><h3>طباعة أوفست ألوان</h3><p>طباعة CMYK بجودة عالية وألوان ثابتة.</p></div>
+      <div><h3>فلايرز ومطبوعات</h3><p>بروشورات وفلايرز وإعلانات للشركات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <h2>من أعمالنا</h2>
+    <p class="lead">نماذج من العلب والمطبوعات اللي نفذها المصنع. اضغط على أي صورة لتكبيرها.</p>
+    <div class="filters" role="group" aria-label="فلترة الأعمال"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<dialog id="dlg"><button type="button" aria-label="إغلاق">×</button><img alt=""></dialog>
+
+<section class="band reg" id="register">
+  <div class="wrap">
+    <div>
+      <h2>سجّل بياناتك</h2>
+      <p class="lead">سيب بياناتك وطريقة التواصل اللي تريحك، وفريق النيل باك هيكلمك بخصوص طلبك.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>الاسم <span class="req">*</span><input id="name" required autocomplete="name"></label>
+      <label>اسم الشركة<input id="company" autocomplete="organization"></label>
+      <label>رقم الموبايل <span class="req">*</span><input id="phone" type="tel" required inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+      <label>نوع الطلب
+        <select id="type"><option>علب كرتون</option><option>تصميم باكدج</option><option>فلايرز ومطبوعات</option><option>حاجة تانية</option></select>
+      </label>
+      <label><span class="soc"><i style="background:#25d366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.7 11.7 0 0 1-4.6-4.2c-.4-.6-.9-1.7-.9-2.6s.5-1.6.8-1.9.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.2.2-.3.4-.1.7a8 8 0 0 0 3.9 3.4c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.2 1.2Z"/></svg></i>واتساب</span><input id="wa" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+      <label><span class="soc"><i style="background:#1877f2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></i>فيسبوك</span><input id="fb" dir="ltr" placeholder="facebook.com/..."></label>
+      <label><span class="soc"><i style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i>إنستجرام</span><input id="ig" dir="ltr" placeholder="@username"></label>
+      <label><span class="soc"><i style="background:#111"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3a4.5 4.5 0 0 0 4.5 4.5v3.2a7.6 7.6 0 0 1-4.5-1.5v6.6A5.8 5.8 0 1 1 10.7 10v3.3a2.6 2.6 0 1 0 2.6 2.5V3Z"/></svg></i>تيك توك</span><input id="tt" dir="ltr" placeholder="@username"></label>
+      <label class="full">تفاصيل الطلب<textarea id="msg" rows="3" placeholder="المنتج، المقاس، الكمية التقريبية..."></textarea></label>
+      <button class="send full" type="submit">ابعت بياناتك على واتساب</button>
+      <p class="ok full" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>ElNeel Pack — النيل باك للطباعة والتغليف</strong>
+    <span>للتواصل: <span class="num">01003353520</span> — <span class="num">01019665166</span></span>
+  </div>
+</footer>
+
+<script>
+{
+  // رقم الواتساب اللي هتوصله الطلبات (بصيغة دولية من غير +)
+  const WA_NUMBER = '201003353520';
+
+  const works = [
+    ['tv.webp','علبة شاشة Starmatic 50 بوصة','علب كرتون'],
+    ['oven.webp','علبة فرن Wilson 50 لتر','علب كرتون'],
+    ['freezer.webp','علبة ديب فريزر Wilson','علب كرتون'],
+    ['fan.webp','علبة مروحة Jockey 18 بوصة','علب كرتون'],
+    ['vacuum.webp','علبة مكنسة AKAI','علب كرتون'],
+    ['exhaust.webp','علبة شفاط FAM Power','علب كرتون'],
+    ['grill.webp','علبة شواية iHome','علب كرتون'],
+    ['ihome.webp','علبة فرن iHome 55','علب كرتون'],
+    ['nec.webp','علبة فرن NEC 45','علب كرتون'],
+    ['grinder.webp','علبة مفرمة SilverCrest','علب كرتون'],
+    ['fabby.webp','علبة نجفة Fabby Lighting','علب كرتون'],
+    ['sega.webp','علبة لوحة كهرباء Sega.M','علب كرتون'],
+    ['brake.webp','علبة طنبورة فرامل Al-Nasery','علب كرتون'],
+    ['gmd.webp','كرتونة GMD Ethanol','علب كرتون'],
+    ['fayoum.webp','فلاير رحلة الفيوم','فلايرز ومطبوعات'],
+    ['alex.webp','فلاير رحلة أفريكانو بارك','فلايرز ومطبوعات']
+  ];
+  const cats = ['الكل', ...new Set(works.map(w => w[2]))];
+  const grid = document.getElementById('grid');
+  const filters = document.querySelector('.filters');
+  const dlg = document.getElementById('dlg');
+
+  filters.innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${c}</button>`).join('');
+
+  const render = cat => {
+    grid.innerHTML = works.filter(w => cat === 'الكل' || w[2] === cat)
+      .map(w => `<button class="item" type="button" data-src="img/${w[0]}" data-t="${w[1]}"><img src="img/${w[0]}" alt="${w[1]}" loading="lazy"><span>${w[1]}<small>${w[2]}</small></span></button>`).join('');
+  };
+  render('الكل');
+
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render(b.textContent);
+  });
+
+  grid.addEventListener('click', e => {
+    const it = e.target.closest('.item'); if (!it) return;
+    const img = dlg.querySelector('img');
+    img.src = it.dataset.src; img.alt = it.dataset.t;
+    dlg.showModal();
+  });
+  dlg.querySelector('button').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // الفورم: بيجمع البيانات ويفتح واتساب برسالة جاهزة للمصنع
+  const form = document.getElementById('form');
+  const ok = document.getElementById('ok');
+  const v = id => document.getElementById(id).value.trim();
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name'), phone = document.getElementById('phone');
+    if (!name.value.trim()) { name.focus(); ok.textContent = 'اكتب اسمك الأول'; ok.classList.add('show'); return; }
+    if (!/^01[0-25]\d{8}$/.test(phone.value.trim())) { phone.focus(); ok.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01'; ok.classList.add('show'); return; }
+    const lines = [
+      'طلب جديد من موقع ElNeel Pack',
+      'الاسم: ' + v('name'),
+      v('company') && 'الشركة: ' + v('company'),
+      'الموبايل: ' + v('phone'),
+      'نوع الطلب: ' + v('type'),
+      v('wa') && 'واتساب: ' + v('wa'),
+      v('fb') && 'فيسبوك: ' + v('fb'),
+      v('ig') && 'إنستجرام: ' + v('ig'),
+      v('tt') && 'تيك توك: ' + v('tt'),
+      v('msg') && 'التفاصيل: ' + v('msg')
+    ].filter(Boolean).join('\n');
+    const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines);
+    ok.innerHTML = 'تمام! لو واتساب ما اتفتحش لوحده <a href="' + url + '" target="_blank" rel="noopener">اضغط هنا</a> وابعت الرسالة.';
+    ok.classList.add('show');
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.click();
+  });
+}
+</script>
+</body>
+</html>
