@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
     <defs>
-      <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dfb4"/><stop offset="1" stop-color="#e8c48d"/></linearGradient>
-      <linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a868"/><stop offset="1" stop-color="#b98445"/></linearGradient>
-      <linearGradient id="gR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8955a"/><stop offset="1" stop-color="#9c6d35"/></linearGradient>
-      <linearGradient id="gNile" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fb3ea"/><stop offset=".5" stop-color="#1679b8"/><stop offset="1" stop-color="#0b4f7c"/></linearGradient>
-      <clipPath id="cSides"><path d="M7.75 18 32 32 56.25 18V46L32 60 7.75 46Z"/></clipPath>
+      <linearGradient id="nA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f86c7"/><stop offset="1" stop-color="#0b4f7c"/></linearGradient>
+      <linearGradient id="nB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2a8fd0"/></linearGradient>
+      <linearGradient id="nC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d7a8"/><stop offset="1" stop-color="#c8955a"/></linearGradient>
+      <linearGradient id="nS" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#03182b" stop-opacity=".45"/><stop offset="1" stop-color="#03182b" stop-opacity="0"/></linearGradient>
+      <clipPath id="kL"><rect x="8" y="8" width="14" height="48" rx="4"/></clipPath>
+      <clipPath id="kD"><path d="M8 8H22L56 56H42Z"/></clipPath>
+      <clipPath id="kAll"><rect x="8" y="8" width="48" height="48" rx="4"/></clipPath>
     </defs>
-    <path d="M32 4 56.25 18 32 32 7.75 18Z" fill="url(#gTop)"/>
-    <path d="M7.75 18 32 32V60L7.75 46Z" fill="url(#gL)"/>
-    <path d="M56.25 18 32 32V60L56.25 46Z" fill="url(#gR)"/>
-    <path d="M19.9 11 44.1 25" stroke="#c8955a" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-    <g clip-path="url(#cSides)" fill="none" stroke-linecap="butt">
-      <path d="M4 33.6C9 34 13 39 19.9 39.6S28 44.5 32 47.6C36 44.5 39 41.6 44.1 39.6S55 34 60 33.6" stroke="url(#gNile)" stroke-width="8"/>
-      <path d="M4 30.6C9 31 13 36 19.9 36.6S28 41.5 32 44.6C36 41.5 39 38.6 44.1 36.6S55 31 60 30.6" stroke="#fff" stroke-width="1.3" opacity=".85"/>
-    </g>
-    <path d="M32 32V60M7.75 18 32 32 56.25 18" stroke="#fff" stroke-width="1" opacity=".55" fill="none"/>
+    <rect x="8" y="8" width="14" height="48" rx="4" fill="url(#nA)"/>
+    <path d="M8 11H22L56 59H42Z" fill="#03182b" opacity=".35" clip-path="url(#kL)"/>
+    <g clip-path="url(#kAll)"><path d="M8 8H22L56 56H42Z" fill="url(#nB)"/></g>
+    <rect x="36" y="20" width="6" height="40" fill="url(#nS)" clip-path="url(#kD)"/>
+    <rect x="42" y="8" width="14" height="48" rx="4" fill="url(#nC)"/>
   </svg>
